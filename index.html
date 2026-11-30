@@ -9,7 +9,32 @@
 </head>
 
 <body>
-  <h1 class="text-3xl">Hello FloraDesk</h1>
+  <div class="flex min-h-screen">
+
+    <!-- SIDE BAR -->
+    <aside class="hidden w-64 md:block bg-slate-900">
+      <div class="logo min-h-15 flex items-center ps-3 border-b border-gray-200">
+        <img src="./src/images/plant.png" alt="logo" class="max-h-15 max-w-15">
+        <span class="text-white font-semibold text-3xl">FloraDesk</span>
+      </div>
+      <ul class="space-y-4 mt-7 max-w-[90%] mx-auto">
+        <li><a href="#dashboard" class="hover:bg-blue-400 block py-2 px-1 hover:rounded-3xl text-white">Dashboard</a>
+        </li>
+        <li><a href="#info" class="hover:bg-blue-400 block py-2 px-1 hover:rounded-3xl text-white">Info</a></li>
+      </ul>
+    </aside>
+
+    <!-- CONTENT -->
+    <div class="flex flex-col flex-1">
+      <header class="bg-slate-200 py-3 px-6 min-h-15 flex items-center fixed w-full">
+        <h1 class="text-3xl font-semibold">Dashboard</h1>
+      </header>
+      <main class="min-h-screen pt-17 mx-1 md:mx-5">
+        <section id="dashboard" class="min-h-screen">Section 1</section>
+      </main>
+    </div>
+
+  </div>
 </body>
 
 </html>
