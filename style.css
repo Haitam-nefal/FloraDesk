@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+:root {
+  --yello-color: #cdb30c;
+  --green-color: #0a400c;
+  --black-color: #00000;
+}
