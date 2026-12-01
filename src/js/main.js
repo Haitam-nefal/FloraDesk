@@ -23,8 +23,12 @@ const fetchData = async () => {
   const res = await fetch("./../../plants.json");
   const data = await res.json();
   dataPlants = data.plants;
-  remplireStatistique(TotalDeReference(), QuantiteGlobal(), calculPrixTotal());
+  render();
+};
+
+const render = () => {
   affichagePlants(dataPlants);
+  remplireStatistique(TotalDeReference(), QuantiteGlobal(), calculPrixTotal());
 };
 
 fetchData();
@@ -62,9 +66,10 @@ const affichagePlants = (plants) => {
 boxsPlants.addEventListener("click", (e) => {
   if (e.target.className.includes("btn-modif")) {
     console.log(e.target.dataset.id);
+    // deleteArticle(e.target.dataset.id)
   }
   if (e.target.className.includes("btn-sup")) {
-    console.log(e.target.dataset.id);
+    deleteArticle(e.target.dataset.id);
   }
 });
 
@@ -187,7 +192,7 @@ btnFormulaire.addEventListener("click", (e) => {
   });
 });
 
-const createArticle = async (data) => {
+const createArticle = (data) => {
   dataPlants.push({ id: Date.now(), ...data });
   affichagePlants(dataPlants);
   Swal.fire({
@@ -195,6 +200,24 @@ const createArticle = async (data) => {
     icon: "success",
   });
   closeForm();
+};
+
+const deleteArticle = async (id) => {
+  const res = await Swal.fire({
+    title: "Are You sure !",
+    icon: "question",
+    showCancelButton: true,
+    showConfirmButton: true,
+  });
+  if (!res.isConfirmed) return;
+  const isExists = dataPlants.find((plant) => plant.id == id);
+  if (!isExists)
+    return Swal.fire({
+      title: "this id is not defined !",
+      icon: "error",
+    });
+  dataPlants = dataPlants.filter((plant) => plant.id !== id);
+  render();
 };
 
 cancelFormulaire.addEventListener("click", (e) => {
