@@ -12,7 +12,80 @@
 </head>
 
 <body>
-  <div class="flex min-h-screen">
+
+  <form id="form-plant"
+    class="bg-blue-300 max-w-fit py-2 px-6 rounded-2xl absolute top-[50%] left-[50%] translate-[-50%] z-90 hidden">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="w-full">
+        <label for="name">Name</label>
+        <input class="block w-full outline-0 border border-black px-3" type="text" name="name" id="name"
+          placeholder="Menthe Verte">
+        <span class="text-red-700"></span>
+      </div>
+      <div class="w-full">
+        <label for="scientificName">scientificName</label>
+        <input class="w-full block outline-0 border border-black px-3" type="text" name="scientificName"
+          id="scientificName" placeholder="Mentha spicata">
+        <span class="text-red-700"></span>
+      </div>
+    </div>
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="w-full">
+        <label for="exposition">Exposition</label>
+        <input class="block w-full outline-0 border border-black px-3" type="text" name="exposition" id="exposition"
+          placeholder="Mi-ombre">
+        <span class="text-red-700"></span>
+      </div>
+      <div class="w-full">
+        <label for="watering">Watering</label>
+        <input class="block w-full outline-0 border border-black px-3" type="text" name="watering" id="watering"
+          placeholder="Fréquent">
+        <span class="text-red-700"></span>
+      </div>
+    </div>
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="w-full">
+        <label for="quantity">Quantity</label>
+        <input class="block w-full outline-0 border border-black px-3" type="text" name="quantity" id="quantity"
+          placeholder="20">
+        <span class="text-red-700"></span>
+      </div>
+      <div class="w-full">
+        <label for="price">Price</label>
+        <input class="block w-full outline-0 border border-black px-3" type="text" name="price" id="price"
+          placeholder="15">
+        <span class="text-red-700"></span>
+      </div>
+    </div>
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="w-full">
+        <label for="category">Category</label>
+        <select class="block w-full outline-0 border border-black px-3" name="category" id="category">
+          <option value="" selected disabled>--choisir--</option>
+          <option value="Aromatique">Aromatique</option>
+          <option value="Plante d'intérieur">Plante d'intérieur</option>
+          <option value="Arbre fruitier">Arbre fruitier</option>
+          <option value="Succulente">Succulente</option>
+          <option value="Plante ornementale">Plante ornementale</option>
+        </select>
+        <span class="text-red-700"></span>
+      </div>
+      <div class="w-full">
+        <label for="image">Image URL</label>
+        <input class="block w-full outline-0 border border-black px-3" type="text" name="image" id="image"
+          placeholder="https://images.unsplash.com/***">
+        <span class="text-red-700"></span>
+      </div>
+    </div>
+    <button id="btn-formulaire"
+      class="bg-red-500 py-2 px-7 cursor-pointer rounded-lg text-white font-bold mt-5">Creer</button>
+    <button id="cancel-formulaire"
+      class="bg-stale-500 py-2 px-7 cursor-pointer rounded-lg text-white font-bold mt-5">Cancel</button>
+  </form>
+
+  <div id="container" class="flex min-h-screen relative">
+
+
 
     <!-- SIDE BAR -->
     <aside class="hidden w-64 md:block bg-slate-900">
@@ -127,11 +200,13 @@
               <option value="qty-dec">Quantite Decroissant</option>
             </select>
           </header>
-          <button class="bg-blue-400 my-4 cursor-pointer py-2 px-6 rounded-2xl text-white w-full md:w-fit"><i class="fa-solid fa-square-plus"></i> Creer Plant</button>
+          <button id="btn-create-plant"
+            class="bg-blue-400 my-4 cursor-pointer py-2 px-6 rounded-2xl text-white w-full md:w-fit"><i
+              class="fa-solid fa-square-plus"></i> Creer Plant</button>
 
           <div class="boxs-plants grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
 
-            <div class="box bg-slate-400">
+            <!-- <div class="box bg-slate-400">
 
               <div class="w-full h-50">
                 <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
@@ -224,13 +299,11 @@
                 </div>
               </div>
 
-            </div>
+            </div> -->
 
           </div>
 
-
         </section>
-
 
 
       </main>

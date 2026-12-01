@@ -5,12 +5,19 @@ import {
   QuantiteGlobal,
   TotalDeReference,
 } from "./statistic.js";
+import { validation } from "./validation.js";
+import Swal from "sweetalert2";
 
 const affichageMeteo = document.getElementById("affichage-meteo");
 const loaderWeather = document.getElementById("loader-weather");
 const valueCherche = document.getElementById("recherche-ville");
 const btnRechercheVille = document.getElementById("btn-recherche-ville");
 const boxsPlants = document.querySelector(".boxs-plants");
+const btnCreatePlant = document.getElementById("btn-create-plant");
+const formPlant = document.getElementById("form-plant");
+const btnFormulaire = document.getElementById("btn-formulaire");
+const cancelFormulaire = document.getElementById("cancel-formulaire");
+const form = document.forms["form-plant"];
 
 const fetchData = async () => {
   const res = await fetch("./../../plants.json");
@@ -113,6 +120,7 @@ const remplireStatistique = (
     `${totalInventaire} DH`;
 };
 
+// REMPLIRE WEATHER =>
 const remplireWeather = (
   ville,
   country,
@@ -136,4 +144,74 @@ const remplireWeather = (
   document.getElementById("humiditi").innerText = `${humiditi} %`;
   document.getElementById("wind").innerText = `${wind} KM`;
   document.getElementById("rain").innerText = `${rain} %`;
+};
+
+btnCreatePlant.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  document.querySelector("body").classList = "overflow-y-hidden";
+  formPlant.classList.remove("hidden");
+});
+
+btnFormulaire.addEventListener("click", (e) => {
+  e.preventDefault();
+  const errs = validation(form);
+  // console.log(form);
+  // console.log(Object.keys(form));
+  // console.log(Object.values(form));
+  // console.log(Object.entries(form));
+  resetFomrValidation();
+  if (Object.keys(errs).length != 0) {
+    Object.keys(errs).forEach((ele) => {
+      form[ele].nextElementSibling.innerText = errs[ele].message;
+    });
+    return;
+  }
+
+  const {
+    name,
+    scientificName,
+    category,
+    exposition,
+    watering,
+    quantity,
+    price,
+  } = form;
+  createArticle({
+    name: name.value,
+    scientificName: scientificName.value,
+    category: category.value,
+    exposition: exposition.value,
+    watering: watering.value,
+    quantity: quantity.value,
+    price: price.value,
+  });
+});
+
+const createArticle = async (data) => {
+  dataPlants.push({ id: Date.now(), ...data });
+  affichagePlants(dataPlants);
+  Swal.fire({
+    title: "plante created succesfuly !",
+    icon: "success",
+  });
+  closeForm();
+};
+
+cancelFormulaire.addEventListener("click", (e) => {
+  e.preventDefault();
+  resetFomrValidation();
+  document.querySelector("body").classList.remove("overflow-y-hidden");
+  formPlant.classList.add("hidden");
+});
+
+const resetFomrValidation = () => {
+  Object.values(form.querySelectorAll("input, select")).forEach((ele) => {
+    ele.nextElementSibling.innerText = "";
+  });
+};
+
+const closeForm = () => {
+  resetFomrValidation();
+  document.querySelector("body").classList.remove("overflow-y-hidden");
+  formPlant.classList.add("hidden");
 };
