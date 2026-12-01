@@ -59,37 +59,42 @@
           <div class="bg-slate-500 mt-5 rounded-2xl py-2 px-4">
             <!-- Search-par-ville -->
             <div class="flex items-center gap-3">
-              <input type="text" placeholder="recherche par Ville"
+              <input id="recherche-ville" type="text" placeholder="recherche par Ville"
                 class="outline-0 px-4 border-2 border-blue-400 rounded-xl w-full">
-              <button
+              <button id="btn-recherche-ville"
                 class="block cursor-pointer rounded-[15px] py-1 px-4 border border-blue-400 bg-blue-400 hover:border-blue-400 hover:bg-transparent text-white text-[20px] hover:text-blue-400"><i
                   class="fa-solid fa-magnifying-glass"></i></button>
             </div>
 
+            <!-- LOADER WEATHER -->
+            <div class="min-h-50 hidden justify-center items-center" id="loader-weather">
+              <i class="fa-solid fa-circle-notch animate-spin"></i>
+            </div>
             <!-- AFFICHAGE-DATA -->
-            <div class="">
+            <div class="" id="affichage-meteo">
               <div>
-                <h3 class="text-2xl font-semibold">Beni Mellal, <span class="text-blue-400">Morocco</span></h3>
-                <p class="text-[19px] font-medium">Monday, 30/11/2026</p>
+                <h3 id="ville-country" class="text-2xl font-semibold">Beni Mellal, <span
+                    class="text-blue-400">Morocco</span></h3>
+                <p id="day-date" class="text-[19px] font-medium">Monday, 30/11/2026</p>
               </div>
               <div class="flex mt-5 justify-center items-center gap-10">
                 <!-- <i class="fa-solid fa-cloud-rain"></i> -->
                 <i class="fa-solid fa-cloud-sun text-[70px]"></i>
-                <span class="block text-7xl font-extrabold">24</span>
+                <span id="weather" class="block text-7xl font-extrabold">24</span>
               </div>
               <!-- Humidity / rain / vitesse -->
               <div class="grid grid-cols-3 gap-5 mt-5">
                 <div class="bg-slate-200 text-center rounded-2xl">
                   <span>Humiditi</span>
-                  <h4>64%</h4>
+                  <h4 id="humiditi">64%</h4>
                 </div>
                 <div class="bg-slate-200 text-center rounded-2xl">
                   <span>Wind</span>
-                  <h4>19KM/H</h4>
+                  <h4 id="wind">19KM/H</h4>
                 </div>
                 <div class="bg-slate-200 text-center rounded-2xl">
                   <span>Rain</span>
-                  <h4>24%</h4>
+                  <h4 id="rain">24%</h4>
                 </div>
               </div>
             </div>

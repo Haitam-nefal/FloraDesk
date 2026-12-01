@@ -9,5 +9,5 @@ export const QuantiteGlobal = () => {
 };
 
 export const TotalDeReference = () => {
-    return new Set(dataPlants.map((ele) => ele.category))
-}
+  return dataPlants.reduce((acc, cur) => acc + cur.quantity, 0);
+};
