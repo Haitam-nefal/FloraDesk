@@ -5,9 +5,9 @@ export const calculPrixTotal = () => {
 };
 
 export const QuantiteGlobal = () => {
-  return dataPlants.length;
+  return dataPlants.reduce((acc, cur) => acc + cur.quantity, 0);
 };
 
 export const TotalDeReference = () => {
-  return dataPlants.reduce((acc, cur) => acc + cur.quantity, 0);
+  return dataPlants.length;
 };

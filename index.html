@@ -104,7 +104,7 @@
 
         <section id="info" class="min-h-screen mt-5">
 
-          <header class="my-10 flex">
+          <header class="mt-10 flex">
             <!-- recherch par nom -->
             <input type="text" class="w-full outline-0 border border-black rounded-2xl px-3">
             <!-- filter par Category -->
@@ -127,23 +127,28 @@
               <option value="qty-dec">Quantite Decroissant</option>
             </select>
           </header>
+          <button class="bg-blue-400 my-4 cursor-pointer py-2 px-6 rounded-2xl text-white w-full md:w-fit"><i class="fa-solid fa-square-plus"></i> Creer Plant</button>
 
-          <div class="boxs grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="boxs-plants grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
 
-            <div class="box">
+            <div class="box bg-slate-400">
 
-              <div class="">
+              <div class="w-full h-50">
                 <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                  alt="image">
+                  alt="image" class="w-full h-full object-contain">
               </div>
 
-              <div class="content">
+              <div class="content py-2 px-3">
                 <h3>Menthe Verte</h3>
                 <h3>Mentha spicata</h3>
                 <h4>Price : 15 DH</h4>
                 <div>
                   <span>qty : 46</span>
                   <span>Aromatique</span>
+                </div>
+                <div class="mt-2 flex flex-wrap justify-between items-center">
+                  <button class="bg-green-700 text-white py-1 px-3 cursor-pointer rounded-2xl">Modifier</button>
+                  <button class="bg-red-700 text-white py-1 px-3 cursor-pointer rounded-2xl">Supprimer</button>
                 </div>
               </div>
 

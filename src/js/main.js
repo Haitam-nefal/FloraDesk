@@ -9,15 +9,57 @@ import {
 const affichageMeteo = document.getElementById("affichage-meteo");
 const loaderWeather = document.getElementById("loader-weather");
 const valueCherche = document.getElementById("recherche-ville");
+const btnRechercheVille = document.getElementById("btn-recherche-ville");
+const boxsPlants = document.querySelector(".boxs-plants");
 
 const fetchData = async () => {
   const res = await fetch("./../../plants.json");
   const data = await res.json();
   dataPlants = data.plants;
   remplireStatistique(TotalDeReference(), QuantiteGlobal(), calculPrixTotal());
+  affichagePlants(dataPlants);
 };
 
 fetchData();
+
+const affichagePlants = (plants) => {
+  boxsPlants.innerHTML = ``;
+  plants.forEach((plant) => {
+    const styleCard = plant.quantity <= 5 ? "bg-red-300" : "bg-slate-400";
+    boxsPlants.innerHTML += `
+    <div class="box ${styleCard} rounded-2xl p-2">
+
+      <div class="w-full h-50">
+        <img src="${plant.image}" alt="${plant.name}/${plant.scientificName}" class="w-full h-full object-cover">
+      </div>
+
+      <div class="content py-2 px-3">
+        <h3>${plant.name}</h3>
+        <h3>${plant.scientificName}</h3>
+        <h4>Price : ${plant.price} DH</h4>
+        <div class="space-x-2">
+          <span class="bg-amber-300 rounded-3xl px-1">qty : ${plant.quantity}</span>
+          <span class="bg-amber-300 rounded-3xl px-1">${plant.category}</span>
+        </div>
+        <div class="mt-2">
+          <button class="btn-modif bg-green-700 text-white py-1 px-3 cursor-pointer rounded-2xl" data-id="${plant.id}">Modifier</button>
+          <button class="btn-sup bg-red-700 text-white py-1 px-3 cursor-pointer rounded-2xl" data-id="${plant.id}">Supprimer</button>
+        </div>
+      </div>
+
+    </div>
+    `;
+  });
+};
+
+boxsPlants.addEventListener("click", (e) => {
+  if (e.target.className.includes("btn-modif")) {
+    console.log(e.target.dataset.id);
+  }
+  if (e.target.className.includes("btn-sup")) {
+    console.log(e.target.dataset.id);
+  }
+});
 
 const getLatitudeAndLongitude = async (villeName) => {
   try {
@@ -55,9 +97,9 @@ const getWeather = async ({ latitude, longitude, name, country }) => {
   }
 };
 
-document
-  .getElementById("btn-recherche-ville")
-  .addEventListener("click", () => getLatitudeAndLongitude(valueCherche.value));
+btnRechercheVille.addEventListener("click", () =>
+  getLatitudeAndLongitude(valueCherche.value),
+);
 
 // REMPLIRE LES STATISTIQUES =>
 const remplireStatistique = (
@@ -95,4 +137,3 @@ const remplireWeather = (
   document.getElementById("wind").innerText = `${wind} KM`;
   document.getElementById("rain").innerText = `${rain} %`;
 };
-s;
