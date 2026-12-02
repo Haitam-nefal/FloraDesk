@@ -16,8 +16,15 @@ const boxsPlants = document.querySelector(".boxs-plants");
 const btnCreatePlant = document.getElementById("btn-create-plant");
 const formPlant = document.getElementById("form-plant");
 const btnFormulaire = document.getElementById("btn-formulaire");
+const btnFormulaireModifier = document.getElementById(
+  "btn-formulaire-modifier",
+);
 const cancelFormulaire = document.getElementById("cancel-formulaire");
+const cancelFormulaireModifier = document.getElementById(
+  "cancel-formulaire-modifier",
+);
 const form = document.forms["form-plant"];
+const formModifier = document.forms["form-plant-modifier"];
 
 const fetchData = async () => {
   const res = await fetch("./../../plants.json");
@@ -65,8 +72,7 @@ const affichagePlants = (plants) => {
 
 boxsPlants.addEventListener("click", (e) => {
   if (e.target.className.includes("btn-modif")) {
-    console.log(e.target.dataset.id);
-    // deleteArticle(e.target.dataset.id)
+    updateArticle(e.target.dataset.id);
   }
   if (e.target.className.includes("btn-sup")) {
     deleteArticle(e.target.dataset.id);
@@ -151,20 +157,19 @@ const remplireWeather = (
   document.getElementById("rain").innerText = `${rain} %`;
 };
 
-btnCreatePlant.addEventListener("click", () => {
+// Scroll to top and make the popup Show to user =>
+const ScrollToTopAndPopupShow = (form) => {
   window.scrollTo({ top: 0, behavior: "smooth" });
   document.querySelector("body").classList = "overflow-y-hidden";
-  formPlant.classList.remove("hidden");
-});
+  form.classList.remove("hidden");
+};
+
+btnCreatePlant.addEventListener("click", () => ScrollToTopAndPopupShow(form));
 
 btnFormulaire.addEventListener("click", (e) => {
   e.preventDefault();
   const errs = validation(form);
-  // console.log(form);
-  // console.log(Object.keys(form));
-  // console.log(Object.values(form));
-  // console.log(Object.entries(form));
-  resetFomrValidation();
+  resetFomrValidation(form);
   if (Object.keys(errs).length != 0) {
     Object.keys(errs).forEach((ele) => {
       form[ele].nextElementSibling.innerText = errs[ele].message;
@@ -192,13 +197,55 @@ btnFormulaire.addEventListener("click", (e) => {
   });
 });
 
+btnFormulaireModifier.addEventListener("click", (e) => {
+  e.preventDefault();
+  const errs = validation(formModifier);
+  resetFomrValidation(formModifier);
+  if (Object.keys(errs).length != 0) {
+    Object.keys(errs).forEach((ele) => {
+      formModifier[ele].nextElementSibling.innerText = errs[ele].message;
+    });
+    return;
+  }
+  const idPlant = formModifier.getAttribute("data-id");
+  const {
+    name,
+    scientificName,
+    category,
+    exposition,
+    watering,
+    quantity,
+    price,
+    image,
+  } = formModifier;
+  dataPlants = dataPlants.map((plant) => {
+    return plant.id === idPlant
+      ? {
+          id: idPlant,
+          name: name.value,
+          scientificName: scientificName.value,
+          category: category.value,
+          exposition: exposition.value,
+          watering: watering.value,
+          quantity: quantity.value,
+          price: price.value,
+          image: image.value,
+        }
+      : plant;
+  });
+  Swal.fire({ title: "Modifier Planet Avec Success ", icon: "success" });
+  render();
+  closeForm(formModifier);
+});
+
 const createArticle = (data) => {
   dataPlants.push({ id: Date.now(), ...data });
-  affichagePlants(dataPlants);
   Swal.fire({
     title: "plante created succesfuly !",
     icon: "success",
   });
+  form.reset();
+  render();
   closeForm();
 };
 
@@ -220,21 +267,59 @@ const deleteArticle = async (id) => {
   render();
 };
 
+const updateArticle = (idArticle) => {
+  ScrollToTopAndPopupShow(formModifier);
+  const findPlant = dataPlants.find((plant) => plant.id === idArticle);
+  if (!findPlant) return closeForm();
+  formModifier.setAttribute("data-id", idArticle);
+  remplireForm(findPlant);
+};
+
+const remplireForm = (plant) => {
+  const {
+    name,
+    scientificName,
+    category,
+    exposition,
+    watering,
+    quantity,
+    price,
+    image,
+  } = formModifier;
+  name.value = plant.name;
+  scientificName.value = plant.scientificName;
+  category.value = plant.category;
+  exposition.value = plant.exposition;
+  watering.value = plant.watering;
+  quantity.value = plant.quantity;
+  price.value = plant.price;
+  image.value = plant.image;
+};
+
 cancelFormulaire.addEventListener("click", (e) => {
   e.preventDefault();
-  resetFomrValidation();
-  document.querySelector("body").classList.remove("overflow-y-hidden");
-  formPlant.classList.add("hidden");
+  cancle(form);
 });
 
-const resetFomrValidation = () => {
+cancelFormulaireModifier.addEventListener("click", (e) => {
+  e.preventDefault();
+  cancle(formModifier);
+});
+
+const cancle = (form) => {
+  resetFomrValidation(form);
+  document.querySelector("body").classList.remove("overflow-y-hidden");
+  form.classList.add("hidden");
+};
+
+const resetFomrValidation = (form) => {
   Object.values(form.querySelectorAll("input, select")).forEach((ele) => {
     ele.nextElementSibling.innerText = "";
   });
 };
 
-const closeForm = () => {
-  resetFomrValidation();
+const closeForm = (form) => {
+  resetFomrValidation(form);
   document.querySelector("body").classList.remove("overflow-y-hidden");
-  formPlant.classList.add("hidden");
+  form.classList.add("hidden");
 };
