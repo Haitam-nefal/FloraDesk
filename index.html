@@ -260,8 +260,8 @@
               <option value="Plante ornementale">Plante ornementale</option>
             </select>
             <!-- trie par nom (A-Z / Z-A), par prix (croissant / décroissant) et par quantité en stock. -->
-            <select name="" id="">
-              <option value="" selected disabled>--choisir--</option>
+            <select name="trie" id="trie">
+              <option value="" selected>--choisir--</option>
               <option value="n-[A-Z]">NOM(A-Z)</option>
               <option value="n-[Z-A]">NOM(Z-A)</option>
               <option value="p-cr">Prix Croissant</option>
@@ -274,103 +274,14 @@
             class="bg-blue-400 my-4 cursor-pointer py-2 px-6 rounded-2xl text-white w-full md:w-fit"><i
               class="fa-solid fa-square-plus"></i> Creer Plant</button>
 
+          <!-- MESSAGE D'ERREUR -->
+          <div class="bg-red-400 py-3 px-5 text-center hidden rounded-2xl text-white" id="message-empty-plants">
+            <h3 class="text-[30px] font-bold">There is No data Here</h3>
+            <i class="fa-solid fa-battery-quarter text-5xl mt-5"></i>
+          </div>
+
           <div class="boxs-plants grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-
-            <!-- <div class="box bg-slate-400">
-
-              <div class="w-full h-50">
-                <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                  alt="image" class="w-full h-full object-contain">
-              </div>
-
-              <div class="content py-2 px-3">
-                <h3>Menthe Verte</h3>
-                <h3>Mentha spicata</h3>
-                <h4>Price : 15 DH</h4>
-                <div>
-                  <span>qty : 46</span>
-                  <span>Aromatique</span>
-                </div>
-                <div class="mt-2 flex flex-wrap justify-between items-center">
-                  <button class="bg-green-700 text-white py-1 px-3 cursor-pointer rounded-2xl">Modifier</button>
-                  <button class="bg-red-700 text-white py-1 px-3 cursor-pointer rounded-2xl">Supprimer</button>
-                </div>
-              </div>
-
-            </div>
-            <div class="box">
-
-              <div class="">
-                <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                  alt="image">
-              </div>
-
-              <div class="content">
-                <h3>Menthe Verte</h3>
-                <h3>Mentha spicata</h3>
-                <h4>Price : 15 DH</h4>
-                <div>
-                  <span>qty : 46</span>
-                  <span>Aromatique</span>
-                </div>
-              </div>
-
-            </div>
-            <div class="box">
-
-              <div class="">
-                <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                  alt="image">
-              </div>
-
-              <div class="content">
-                <h3>Menthe Verte</h3>
-                <h3>Mentha spicata</h3>
-                <h4>Price : 15 DH</h4>
-                <div>
-                  <span>qty : 46</span>
-                  <span>Aromatique</span>
-                </div>
-              </div>
-
-            </div>
-            <div class="box">
-
-              <div class="">
-                <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                  alt="image">
-              </div>
-
-              <div class="content">
-                <h3>Menthe Verte</h3>
-                <h3>Mentha spicata</h3>
-                <h4>Price : 15 DH</h4>
-                <div>
-                  <span>qty : 46</span>
-                  <span>Aromatique</span>
-                </div>
-              </div>
-
-            </div>
-            <div class="box">
-
-              <div class="">
-                <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                  alt="image">
-              </div>
-
-              <div class="content">
-                <h3>Menthe Verte</h3>
-                <h3>Mentha spicata</h3>
-                <h4>Price : 15 DH</h4>
-                <div>
-                  <span>qty : 46</span>
-                  <span>Aromatique</span>
-                </div>
-              </div>
-
-            </div> -->
-
+            <!--  -->
           </div>
 
         </section>

@@ -1,4 +1,5 @@
 export let dataPlants = [];
+export let dataPlantsCopy = [];
 
 import {
   calculPrixTotal,
@@ -6,6 +7,7 @@ import {
   TotalDeReference,
 } from "./statistic.js";
 import { validation } from "./validation.js";
+import { triePlant } from "./trie.js";
 import Swal from "sweetalert2";
 
 const affichageMeteo = document.getElementById("affichage-meteo");
@@ -27,16 +29,18 @@ const form = document.forms["form-plant"];
 const formModifier = document.forms["form-plant-modifier"];
 const searchInput = document.getElementById("search-input");
 const searchCategory = document.getElementById("search-category");
+const trie = document.getElementById("trie");
 
 const fetchData = async () => {
   const res = await fetch("./../../plants.json");
   const data = await res.json();
   dataPlants = data.plants;
+  dataPlantsCopy = data.plants;
   render();
 };
 
 const render = () => {
-  affichagePlants(dataPlants);
+  affichagePlants(dataPlantsCopy);
   remplireStatistique(TotalDeReference(), QuantiteGlobal(), calculPrixTotal());
 };
 
@@ -44,10 +48,18 @@ fetchData();
 
 const affichagePlants = (plants) => {
   boxsPlants.innerHTML = ``;
+  document.getElementById("message-empty-plants").classList.add("hidden");
+  console.log(plants.length == 0);
+
+  if (plants.length == 0) {
+    return document
+      .getElementById("message-empty-plants")
+      .classList.remove("hidden");
+  }
   plants.forEach((plant) => {
     const styleCard = plant.quantity <= 5 ? "bg-red-300" : "bg-slate-400";
     boxsPlants.innerHTML += `
-    <div class="box ${styleCard} rounded-2xl p-2">
+    <article class="box ${styleCard} rounded-2xl p-2">
 
       <div class="w-full h-50">
         <img src="${plant.image}" alt="${plant.name}/${plant.scientificName}" class="w-full h-full object-cover">
@@ -67,7 +79,7 @@ const affichagePlants = (plants) => {
         </div>
       </div>
 
-    </div>
+    </article>
     `;
   });
 };
@@ -220,7 +232,7 @@ btnFormulaireModifier.addEventListener("click", (e) => {
     price,
     image,
   } = formModifier;
-  dataPlants = dataPlants.map((plant) => {
+  dataPlantsCopy = dataPlantsCopy.map((plant) => {
     return plant.id === idPlant
       ? {
           id: idPlant,
@@ -265,13 +277,13 @@ const deleteArticle = async (id) => {
       title: "this id is not defined !",
       icon: "error",
     });
-  dataPlants = dataPlants.filter((plant) => plant.id !== id);
+  dataPlantsCopy = dataPlantsCopy.filter((plant) => plant.id !== id);
   render();
 };
 
 const updateArticle = (idArticle) => {
   ScrollToTopAndPopupShow(formModifier);
-  const findPlant = dataPlants.find((plant) => plant.id === idArticle);
+  const findPlant = dataPlantsCopy.find((plant) => plant.id === idArticle);
   if (!findPlant) return closeForm();
   formModifier.setAttribute("data-id", idArticle);
   remplireForm(findPlant);
@@ -331,14 +343,18 @@ const searchePlant = () => {
   const inputValue = searchInput.value.toLowerCase();
   const categoryValue = searchCategory.value;
 
-  const filtredDataPlant = dataPlants.filter((plant) => {
+  dataPlantsCopy = dataPlants.filter((plant) => {
     const filterSearch = plant.name.toLowerCase().includes(inputValue);
     const filterCategory =
       categoryValue === "all" || categoryValue === plant.category;
     return filterSearch && filterCategory;
   });
-  affichagePlants(filtredDataPlant);
+  affichagePlants(dataPlantsCopy);
 };
 
 searchInput.addEventListener("input", searchePlant);
 searchCategory.addEventListener("change", searchePlant);
+
+trie.addEventListener("change", (e) => {
+  affichagePlants(triePlant(e.target.value));
+});

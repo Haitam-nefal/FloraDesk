@@ -1,16 +1,16 @@
-import { dataPlants } from "./main.js";
+import { dataPlantsCopy } from "./main.js";
 
 export const calculPrixTotal = () => {
-  return dataPlants.reduce(
+  return dataPlantsCopy.reduce(
     (acc, cur) => acc + Number(cur.price) * Number(cur.quantity),
     0,
   );
 };
 
 export const QuantiteGlobal = () => {
-  return dataPlants.reduce((acc, cur) => acc + Number(cur.quantity), 0);
+  return dataPlantsCopy.reduce((acc, cur) => acc + Number(cur.quantity), 0);
 };
 
 export const TotalDeReference = () => {
-  return dataPlants.length;
+  return dataPlantsCopy.length;
 };
