@@ -25,6 +25,8 @@ const cancelFormulaireModifier = document.getElementById(
 );
 const form = document.forms["form-plant"];
 const formModifier = document.forms["form-plant-modifier"];
+const searchInput = document.getElementById("search-input");
+const searchCategory = document.getElementById("search-category");
 
 const fetchData = async () => {
   const res = await fetch("./../../plants.json");
@@ -323,3 +325,20 @@ const closeForm = (form) => {
   document.querySelector("body").classList.remove("overflow-y-hidden");
   form.classList.add("hidden");
 };
+
+// CHERCHE PAR INPUT SEARCH & CATEGORY
+const searchePlant = () => {
+  const inputValue = searchInput.value.toLowerCase();
+  const categoryValue = searchCategory.value;
+
+  const filtredDataPlant = dataPlants.filter((plant) => {
+    const filterSearch = plant.name.toLowerCase().includes(inputValue);
+    const filterCategory =
+      categoryValue === "all" || categoryValue === plant.category;
+    return filterSearch && filterCategory;
+  });
+  affichagePlants(filtredDataPlant);
+};
+
+searchInput.addEventListener("input", searchePlant);
+searchCategory.addEventListener("change", searchePlant);
