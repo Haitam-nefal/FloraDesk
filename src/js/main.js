@@ -32,7 +32,8 @@ const messageErrorEmpty = document.getElementById("message-empty-plants");
 const fetchData = async () => {
   messageErrorEmpty.classList.add("hidden");
   try {
-    const res = await fetch("./../../plants.json");
+    const res = await fetch("../../plants.json");
+    console.log("res : ", res);
     if (!res.ok) throw new Error("Un Probleme dans le fetch d'api");
     const data = await res.json();
     dataPlants = data.plants;
