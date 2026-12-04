@@ -8,7 +8,7 @@ import { validation } from "./validation.js";
 import { triePlant } from "./trie.js";
 import Swal from "sweetalert2";
 
-export let dataPlants = getData || [];
+export let dataPlants = getData() || [];
 export let dataPlantsCopy = [];
 
 const boxsPlants = document.querySelector(".boxs-plants");
@@ -136,7 +136,7 @@ const deleteArticle = async (id) => {
 
 const updateArticle = (idArticle) => {
   ShowPopup(formModifier);
-  const findPlant = dataPlantsCopy.find((plant) => plant.id === idArticle);
+  const findPlant = dataPlantsCopy.find((plant) => plant.id == idArticle);
   if (!findPlant) return closeForm();
   formModifier.setAttribute("data-id", idArticle);
   remplireForm(findPlant);
@@ -186,7 +186,7 @@ btnFormulaireModifier.addEventListener("click", (e) => {
   } = formModifier;
 
   const newDtaPlant = dataPlants.map((plant) => {
-    return plant.id === idPlant
+    return plant.id == idPlant
       ? {
           id: idPlant,
           name: name.value,
@@ -200,8 +200,8 @@ btnFormulaireModifier.addEventListener("click", (e) => {
         }
       : plant;
   });
-  dataPlantsCopy = newDtaPlant;
-  dataPlants = newDtaPlant;
+  dataPlantsCopy = [...newDtaPlant];
+  dataPlants = [...newDtaPlant];
   storeData(dataPlants);
   Swal.fire({ title: "Modifier Planet Avec Success ", icon: "success" });
   render();
