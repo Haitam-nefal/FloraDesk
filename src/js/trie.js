@@ -2,15 +2,13 @@ import { dataPlantsCopy } from "./main";
 
 export const triePlant = (triePar) => {
   switch (triePar) {
-    case "":
-      return dataPlantsCopy;
     case "n-[A-Z]": {
-      const res = dataPlantsCopy.sort((a, b) => a.name.localeCompare(b.name));
-      return res;
+      return dataPlantsCopy.sort((a, b) => a.name.localeCompare(b.name));
     }
     case "n-[Z-A]": {
-      const res = dataPlantsCopy.sort((a, b) => a.name.localeCompare(b.name));
-      return res.reverse();
+      return dataPlantsCopy
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .reverse();
     }
     case "p-cr": {
       return dataPlantsCopy.sort((a, b) => a.price - b.price);

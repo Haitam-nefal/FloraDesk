@@ -15,12 +15,12 @@
 
   <form id="form-plant-modifier"
     class="bg-blue-300 max-w-fit py-2 px-6 rounded-2xl absolute top-[50%] left-[50%] translate-[-50%] z-90 hidden">
-    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="flex flex-col md:flex-row justify-between items-center md:gap-4">
       <div class="w-full">
         <label for="name">Name</label>
         <input class="block w-full outline-0 border border-black px-3" type="text" name="name" id="name"
           placeholder="Menthe Verte">
-        <span class="text-red-700"></span>
+        <span class="text-red-700 text-[12px] md:text-[16px]"></span>
       </div>
       <div class="w-full">
         <label for="scientificName">scientificName</label>
@@ -29,7 +29,7 @@
         <span class="text-red-700"></span>
       </div>
     </div>
-    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="flex flex-col md:flex-row justify-between items-center md:gap-4">
       <div class="w-full">
         <label for="exposition">Exposition</label>
         <input class="block w-full outline-0 border border-black px-3" type="text" name="exposition" id="exposition"
@@ -43,7 +43,7 @@
         <span class="text-red-700"></span>
       </div>
     </div>
-    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="flex flex-col md:flex-row justify-between items-center md:gap-4">
       <div class="w-full">
         <label for="quantity">Quantity</label>
         <input class="block w-full outline-0 border border-black px-3" type="text" name="quantity" id="quantity"
@@ -57,7 +57,7 @@
         <span class="text-red-700"></span>
       </div>
     </div>
-    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="flex flex-col md:flex-row justify-between items-center md:gap-4">
       <div class="w-full">
         <label for="category">Category</label>
         <select class="block w-full outline-0 border border-black px-3" name="category" id="category">
@@ -85,7 +85,7 @@
 
   <form id="form-plant"
     class="bg-blue-300 max-w-fit py-2 px-6 rounded-2xl absolute top-[50%] left-[50%] translate-[-50%] z-90 hidden">
-    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="flex flex-col md:flex-row justify-between items-center md:gap-4">
       <div class="w-full">
         <label for="name">Name</label>
         <input class="block w-full outline-0 border border-black px-3" type="text" name="name" id="name"
@@ -99,7 +99,7 @@
         <span class="text-red-700"></span>
       </div>
     </div>
-    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="flex flex-col md:flex-row justify-between items-center md:gap-4">
       <div class="w-full">
         <label for="exposition">Exposition</label>
         <input class="block w-full outline-0 border border-black px-3" type="text" name="exposition" id="exposition"
@@ -113,7 +113,7 @@
         <span class="text-red-700"></span>
       </div>
     </div>
-    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="flex flex-col md:flex-row justify-between items-center md:gap-4">
       <div class="w-full">
         <label for="quantity">Quantity</label>
         <input class="block w-full outline-0 border border-black px-3" type="text" name="quantity" id="quantity"
@@ -127,7 +127,7 @@
         <span class="text-red-700"></span>
       </div>
     </div>
-    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="flex flex-col md:flex-row justify-between items-center md:gap-4">
       <div class="w-full">
         <label for="category">Category</label>
         <select class="block w-full outline-0 border border-black px-3" name="category" id="category">
@@ -153,9 +153,7 @@
       class="bg-stale-500 py-2 px-7 cursor-pointer rounded-lg text-white font-bold mt-5">Cancel</button>
   </form>
 
-  <div id="container" class="flex min-h-screen relative">
-
-
+  <div id="container" class="flex max-h-screen">
 
     <!-- SIDE BAR -->
     <aside class="hidden w-64 md:block bg-slate-900">
@@ -171,7 +169,7 @@
     </aside>
 
     <!-- CONTENT -->
-    <div class="flex flex-col flex-1">
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <header class="bg-slate-200 py-3 px-6 min-h-15 flex items-center fixed w-full">
         <h1 class="text-3xl font-semibold">Dashboard</h1>
       </header>
@@ -213,7 +211,15 @@
             <div class="min-h-50 hidden justify-center items-center" id="loader-weather">
               <i class="fa-solid fa-circle-notch animate-spin"></i>
             </div>
-            <!-- AFFICHAGE-DATA -->
+
+            <!-- AFFICHAGE-ERROR-METEO -->
+            <div class="bg-red-500 text-center text-white py-4 px-6 hidden rounded-2xl my-5" id="error-mesage-meteo">
+              <h3 class="text-[23px] font-semibold"></h3>
+              <p>Pleas Refresh The Page</p>
+            </div>
+
+
+            <!-- AFFICHAGE-DATA-METEO -->
             <div class="" id="affichage-meteo">
               <div>
                 <h3 id="ville-country" class="text-2xl font-semibold">Beni Mellal, <span
@@ -247,11 +253,11 @@
 
         <section id="info" class="min-h-screen mt-5">
 
-          <header class="mt-10 flex">
+          <header class="mt-10 flex flex-col gap-2.5 md:flex-row">
             <!-- recherch par nom -->
             <input id="search-input" type="text" class="w-full outline-0 border border-black rounded-2xl px-3">
             <!-- filter par Category -->
-            <select id="search-category" name="category">
+            <select id="search-category" name="category" class="border border-black outline-none rounded-2xl">
               <option value="all">All</option>
               <option value="Aromatique">Aromatique</option>
               <option value="Plante d'intérieur">Plante d'intérieur</option>
@@ -260,7 +266,7 @@
               <option value="Plante ornementale">Plante ornementale</option>
             </select>
             <!-- trie par nom (A-Z / Z-A), par prix (croissant / décroissant) et par quantité en stock. -->
-            <select name="trie" id="trie">
+            <select name="trie" id="trie" class="border border-black outline-none rounded-2xl">
               <option value="" selected>--choisir--</option>
               <option value="n-[A-Z]">NOM(A-Z)</option>
               <option value="n-[Z-A]">NOM(Z-A)</option>
@@ -292,6 +298,7 @@
 
   </div>
 
+  <script src="./src/js/meteo.js"></script>
   <script src="./src/js/main.js" type="module"></script>
 </body>
 
