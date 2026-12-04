@@ -32,7 +32,8 @@ const messageErrorEmpty = document.getElementById("message-empty-plants");
 const fetchData = async () => {
   messageErrorEmpty.classList.add("hidden");
   try {
-    const res = await fetch("./../../plants.jso");
+    const res = await fetch("./../../plants.json");
+    if (!res.ok) throw new Error("Un Probleme dans le fetch d'api");
     const data = await res.json();
     dataPlants = data.plants;
     dataPlantsCopy = data.plants;
@@ -59,9 +60,7 @@ const affichagePlants = (plants) => {
   boxsPlants.innerHTML = ``;
   messageErrorEmpty.classList.add("hidden");
 
-  if (plants.length == 0) {
-    return messageErrorEmpty.classList.remove("hidden");
-  }
+  if (plants.length == 0) return messageErrorEmpty.classList.remove("hidden");
 
   plants.forEach((plant) => {
     const styleCard = plant.quantity <= 5 ? "bg-red-300" : "bg-slate-400";
