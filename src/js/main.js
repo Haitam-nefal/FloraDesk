@@ -30,12 +30,22 @@ const trie = document.getElementById("trie");
 const messageErrorEmpty = document.getElementById("message-empty-plants");
 
 const fetchData = async () => {
-  const res = await fetch("./../../plants.json");
-  const data = await res.json();
-  dataPlants = data.plants;
-  dataPlantsCopy = data.plants;
-  storeData(dataPlants);
-  render();
+  messageErrorEmpty.classList.add("hidden");
+  try {
+    const res = await fetch("./../../plants.jso");
+    const data = await res.json();
+    dataPlants = data.plants;
+    dataPlantsCopy = data.plants;
+    storeData(dataPlants);
+    render();
+  } catch (err) {
+    document.getElementById("info").innerHTML = `
+    <div class="bg-red-500 text-center rounded-2xl py-3 px-5 text-white">
+      <h1 class="text-2xl font-bold mb-5">un probleme dans le fetch d'API</h1>
+      <span class="text-[20px] font-semibold max-w-[60%] mx-auto">je pense que il ya un probleme dans le fetch d'API, tu ne peux pas gere votre stock !</span>
+    </div>
+    `;
+  }
 };
 
 const render = () => {
