@@ -11,7 +11,7 @@ const getLatitudeAndLongitude = async (villeName) => {
     loaderWeather.classList.add("flex");
     affichageMeteo.classList.add("hidden");
     const res = await fetch(
-      `https://geocoding-api.open-meteo.com/v1/search?name=${villeName}`,
+      `https://geocoding-api.open-meteo.com/v1/search?nam=${villeName}`,
     );
 
     const data = await res.json();
@@ -23,8 +23,8 @@ const getLatitudeAndLongitude = async (villeName) => {
     document.getElementById("error-mesage-meteo").classList.remove("hidden");
     document.getElementById("error-mesage-meteo").children[0].innerHTML =
       `There is no ville with this Name : <b class="text-blue-400">${villeName}</b>`;
-    console.log("err from getLatitudeAndLongitude : ", err);
-    console.log("err response from getLatitudeAndLongitude : ", err.response);
+    // console.log("err from getLatitudeAndLongitude : ", err);
+    // console.log("err response from getLatitudeAndLongitude : ", err.response);
   }
 };
 // GET WEATHER =>
