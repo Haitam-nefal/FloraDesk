@@ -1,8 +1,12 @@
+import { setMeteoLocalStorage, getMeteoLocalStorage } from "./localStorage";
+
 const valueCherche = document.getElementById("recherche-ville");
 const affichageMeteo = document.getElementById("affichage-meteo");
 const loaderWeather = document.getElementById("loader-weather");
 const btnRechercheVille = document.getElementById("btn-recherche-ville");
 const errorMesageMeteo = document.getElementById("error-mesage-meteo");
+
+const infoMeteo = getMeteoLocalStorage();
 
 // GET : LATITUDE & LONGITUDE =>
 const getLatitudeAndLongitude = async (villeName) => {
@@ -64,6 +68,8 @@ const remplireWeather = (
 
   const date = new Date(time);
 
+  setMeteoLocalStorage(ville, country, temperature, humiditi, wind, rain, time);
+
   document.getElementById("ville-country").innerHTML =
     `${ville}, <span class="text-blue-400">${country}</span>`;
   document.getElementById("day-date").innerText =
@@ -73,6 +79,14 @@ const remplireWeather = (
   document.getElementById("wind").innerText = `${wind} KM/H`;
   document.getElementById("rain").innerText = `${rain} mm`;
 };
+
+if (infoMeteo !== undefined && infoMeteo !== null) {
+  if (Object?.values(infoMeteo).length !== 0) {
+    const { ville, country, temperature, humiditi, wind, rain, time } =
+      infoMeteo;
+    remplireWeather(ville, country, temperature, humiditi, wind, rain, time);
+  }
+}
 
 btnRechercheVille.addEventListener("click", () =>
   getLatitudeAndLongitude(valueCherche.value),
