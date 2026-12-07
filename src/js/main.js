@@ -63,10 +63,14 @@ const affichagePlants = (plants) => {
   if (plants.length == 0) return messageErrorEmpty.classList.remove("hidden");
 
   plants.forEach((plant) => {
-    const styleCard = plant.quantity <= 5 ? "bg-red-300" : "bg-slate-400";
-    boxsPlants.innerHTML += `
-    <article class="box ${styleCard} rounded-2xl p-2">
+    const styleCard =
+      plant.quantity <= 5
+        ? `<div class="bg-red-400 absolute top-[4%] right-[5%] rounded-2xl py-1 px-4 animate-bounce"><p class="text-red-900">Stock Critique</p></div>`
+        : "";
 
+    boxsPlants.innerHTML += `
+    <article class="box bg-gray-400 rounded-2xl p-2 relative">
+      ${styleCard}
       <div class="w-full h-50">
         <img src="${plant.image}" alt="${plant.name}/${plant.scientificName}" class="w-full h-full object-cover">
       </div>

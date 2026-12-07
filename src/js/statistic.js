@@ -12,5 +12,5 @@ export const QuantiteGlobal = () => {
 };
 
 export const TotalDeReference = () => {
-  return dataPlantsCopy.length;
+  return dataPlantsCopy.filter((plant) => plant.quantity > 0).length;
 };

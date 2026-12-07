@@ -5,3 +5,7 @@
   --green-color: #0a400c;
   --black-color: #00000;
 }
+
+html {
+  scroll-behavior: smooth;
+}

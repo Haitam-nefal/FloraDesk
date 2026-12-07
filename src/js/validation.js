@@ -32,13 +32,6 @@ const validationScientificName = (scientificName) => {
   if (!scientificName) return "scientific is required !";
 };
 const validationCategory = (category) => {
-  //   const categories = [
-  //     "Aromatique",
-  //     "Plante d'intérieur",
-  //     "Arbre fruitier",
-  //     "Succulente",
-  //     "Plante ornementale",
-  //   ];
   if (!category) return "category is required !";
 };
 const validationExposition = (exposition) => {
@@ -49,9 +42,9 @@ const validationWatering = (watering) => {
 };
 const validationQuantity = (quantity) => {
   if (!quantity) return "Quantity is required !";
-  if (!/^\d+/.test(quantity)) return "Quantity must be an integer";
+  if (!/^\d+/.test(quantity)) return "quantite doit etre un nombre entier";
 };
 const validationPrice = (price) => {
-    if (!price) return "Price is required !";
-    if (!/^\d+/.test(price)) return "Price must be an integer";
+  if (!price) return "Price is required !";
+  if (!/^\d+/.test(price)) return "Prix doit etre un nombre entier";
 };
