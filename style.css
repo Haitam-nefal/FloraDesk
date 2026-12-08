@@ -4,8 +4,17 @@
   --yello-color: #cdb30c;
   --green-color: #0a400c;
   --black-color: #00000;
+  --surface-card: #faf9f2;
+  --surface-pill: #f4efd2;
+  --border-subtle: rgba(10, 64, 12, 0.14);
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--surface-page);
+  color: var(--black-color);
+  overflow-x: hidden;
 }

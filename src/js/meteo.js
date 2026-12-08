@@ -75,6 +75,10 @@ const remplireWeather = (
   document.getElementById("day-date").innerText =
     `${date.toDateString().split(" ")[0]}, ${date.toISOString().split("T")[0]}`;
   document.getElementById("weather").innerText = temperature;
+  document.getElementById("message-consielle").innerText =
+    temperature < 13
+      ? "réduire l'arrosage extérieur"
+      : "surveiller l'hydratation";
   document.getElementById("humiditi").innerText = `${humiditi} %`;
   document.getElementById("wind").innerText = `${wind} KM/H`;
   document.getElementById("rain").innerText = `${rain} mm`;

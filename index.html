@@ -14,53 +14,75 @@
 <body>
 
   <form id="form-plant-modifier"
-    class="bg-blue-300 max-w-fit py-2 px-6 rounded-2xl absolute top-[50%] left-[50%] translate-[-50%] z-90 hidden">
-    <div class="flex flex-col md:flex-row justify-between items-center md:gap-4">
+    class="fixed top-1/2 left-1/2 z-50 hidden max-h-[88dvh] w-[94vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border-2 border-[#0a400c] bg-[#faf9f2] p-4 text-[#000000] shadow-2xl sm:w-full sm:p-6">
+    <div class="mb-4 flex items-center justify-between border-b border-[#0a400c]/15 pb-3">
+      <h2 class="text-lg font-extrabold text-[#0a400c] sm:text-xl">
+        <i class="fa-solid fa-pen-to-square mr-2 text-[#cdb30c]"></i>Modifier la plante
+      </h2>
+    </div>
+
+    <div class="flex flex-col items-center justify-between gap-3 md:flex-row md:gap-4">
       <div class="w-full">
-        <label for="name">Name</label>
-        <input class="block w-full outline-0 border border-black px-3" type="text" name="name" id="name"
-          placeholder="Menthe Verte">
-        <span class="text-red-700 text-[12px] md:text-[16px]"></span>
+        <label for="name" class="mb-1 block text-xs font-bold uppercase tracking-wide text-[#0a400c]">Name</label>
+        <input
+          class="block w-full rounded-xl border border-[#0a400c]/25 bg-white px-3.5 py-2 text-sm text-[#000000] outline-0 transition focus:border-[#0a400c] focus:ring-2 focus:ring-[#cdb30c]/50"
+          type="text" name="name" id="name" placeholder="Menthe Verte">
+        <span class="mt-1 block text-[12px] font-medium text-red-700 md:text-[14px]"></span>
       </div>
       <div class="w-full">
-        <label for="scientificName">scientificName</label>
-        <input class="w-full block outline-0 border border-black px-3" type="text" name="scientificName"
-          id="scientificName" placeholder="Mentha spicata">
-        <span class="text-red-700"></span>
+        <label for="scientificName"
+          class="mb-1 block text-xs font-bold uppercase tracking-wide text-[#0a400c]">scientificName</label>
+        <input
+          class="block w-full rounded-xl border border-[#0a400c]/25 bg-white px-3.5 py-2 text-sm italic text-[#000000] outline-0 transition focus:border-[#0a400c] focus:ring-2 focus:ring-[#cdb30c]/50"
+          type="text" name="scientificName" id="scientificName" placeholder="Mentha spicata">
+        <span class="mt-1 block text-[12px] font-medium text-red-700 md:text-[14px]"></span>
       </div>
     </div>
-    <div class="flex flex-col md:flex-row justify-between items-center md:gap-4">
+
+    <div class="mt-3 flex flex-col items-center justify-between gap-3 md:flex-row md:gap-4">
       <div class="w-full">
-        <label for="exposition">Exposition</label>
-        <input class="block w-full outline-0 border border-black px-3" type="text" name="exposition" id="exposition"
-          placeholder="Mi-ombre">
-        <span class="text-red-700"></span>
+        <label for="exposition"
+          class="mb-1 block text-xs font-bold uppercase tracking-wide text-[#0a400c]">Exposition</label>
+        <input
+          class="block w-full rounded-xl border border-[#0a400c]/25 bg-white px-3.5 py-2 text-sm text-[#000000] outline-0 transition focus:border-[#0a400c] focus:ring-2 focus:ring-[#cdb30c]/50"
+          type="text" name="exposition" id="exposition" placeholder="Mi-ombre">
+        <span class="mt-1 block text-[12px] font-medium text-red-700 md:text-[14px]"></span>
       </div>
       <div class="w-full">
-        <label for="watering">Watering</label>
-        <input class="block w-full outline-0 border border-black px-3" type="text" name="watering" id="watering"
-          placeholder="Fréquent">
-        <span class="text-red-700"></span>
-      </div>
-    </div>
-    <div class="flex flex-col md:flex-row justify-between items-center md:gap-4">
-      <div class="w-full">
-        <label for="quantity">Quantity</label>
-        <input class="block w-full outline-0 border border-black px-3" type="text" name="quantity" id="quantity"
-          placeholder="20">
-        <span class="text-red-700"></span>
-      </div>
-      <div class="w-full">
-        <label for="price">Price</label>
-        <input class="block w-full outline-0 border border-black px-3" type="text" name="price" id="price"
-          placeholder="15">
-        <span class="text-red-700"></span>
+        <label for="watering"
+          class="mb-1 block text-xs font-bold uppercase tracking-wide text-[#0a400c]">Watering</label>
+        <input
+          class="block w-full rounded-xl border border-[#0a400c]/25 bg-white px-3.5 py-2 text-sm text-[#000000] outline-0 transition focus:border-[#0a400c] focus:ring-2 focus:ring-[#cdb30c]/50"
+          type="text" name="watering" id="watering" placeholder="Fréquent">
+        <span class="mt-1 block text-[12px] font-medium text-red-700 md:text-[14px]"></span>
       </div>
     </div>
-    <div class="flex flex-col md:flex-row justify-between items-center md:gap-4">
+
+    <div class="mt-3 flex flex-col items-center justify-between gap-3 md:flex-row md:gap-4">
       <div class="w-full">
-        <label for="category">Category</label>
-        <select class="block w-full outline-0 border border-black px-3" name="category" id="category">
+        <label for="quantity"
+          class="mb-1 block text-xs font-bold uppercase tracking-wide text-[#0a400c]">Quantity</label>
+        <input
+          class="block w-full rounded-xl border border-[#0a400c]/25 bg-white px-3.5 py-2 text-sm text-[#000000] outline-0 transition focus:border-[#0a400c] focus:ring-2 focus:ring-[#cdb30c]/50"
+          type="text" name="quantity" id="quantity" placeholder="20">
+        <span class="mt-1 block text-[12px] font-medium text-red-700 md:text-[14px]"></span>
+      </div>
+      <div class="w-full">
+        <label for="price" class="mb-1 block text-xs font-bold uppercase tracking-wide text-[#0a400c]">Price</label>
+        <input
+          class="block w-full rounded-xl border border-[#0a400c]/25 bg-white px-3.5 py-2 text-sm text-[#000000] outline-0 transition focus:border-[#0a400c] focus:ring-2 focus:ring-[#cdb30c]/50"
+          type="text" name="price" id="price" placeholder="15">
+        <span class="mt-1 block text-[12px] font-medium text-red-700 md:text-[14px]"></span>
+      </div>
+    </div>
+
+    <div class="mt-3 flex flex-col items-center justify-between gap-3 md:flex-row md:gap-4">
+      <div class="w-full">
+        <label for="category"
+          class="mb-1 block text-xs font-bold uppercase tracking-wide text-[#0a400c]">Category</label>
+        <select
+          class="block w-full rounded-xl border border-[#0a400c]/25 bg-[#f4efd2] px-3.5 py-2 text-sm font-semibold text-[#000000] outline-0 transition focus:border-[#0a400c] focus:ring-2 focus:ring-[#cdb30c]/50"
+          name="category" id="category">
           <option value="" selected disabled>--choisir--</option>
           <option value="Aromatique">Aromatique</option>
           <option value="Plante d'intérieur">Plante d'intérieur</option>
@@ -68,69 +90,95 @@
           <option value="Succulente">Succulente</option>
           <option value="Plante ornementale">Plante ornementale</option>
         </select>
-        <span class="text-red-700"></span>
+        <span class="mt-1 block text-[12px] font-medium text-red-700 md:text-[14px]"></span>
       </div>
       <div class="w-full">
-        <label for="image">Image URL</label>
-        <input class="block w-full outline-0 border border-black px-3" type="text" name="image" id="image"
-          placeholder="https://images.unsplash.com/***">
-        <span class="text-red-700"></span>
+        <label for="image" class="mb-1 block text-xs font-bold uppercase tracking-wide text-[#0a400c]">Image URL</label>
+        <input
+          class="block w-full rounded-xl border border-[#0a400c]/25 bg-white px-3.5 py-2 text-sm text-[#000000] outline-0 transition focus:border-[#0a400c] focus:ring-2 focus:ring-[#cdb30c]/50"
+          type="text" name="image" id="image" placeholder="https://images.unsplash.com/***">
+        <span class="mt-1 block text-[12px] font-medium text-red-700 md:text-[14px]"></span>
       </div>
     </div>
-    <button id="btn-formulaire-modifier"
-      class="bg-red-500 py-2 px-7 cursor-pointer rounded-lg text-white font-bold mt-5">Modifier</button>
-    <button id="cancel-formulaire-modifier"
-      class="bg-stale-500 py-2 px-7 cursor-pointer rounded-lg text-white font-bold mt-5">Cancel</button>
+
+    <div class="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-end">
+      <button id="btn-formulaire-modifier"
+        class="w-full cursor-pointer rounded-xl bg-[#0a400c] px-7 py-2.5 text-sm font-bold text-white transition hover:bg-[#072e09] sm:w-auto">Modifier</button>
+      <button id="cancel-formulaire-modifier" type="button"
+        class="w-full cursor-pointer rounded-xl border border-[#000000]/25 bg-[#f4efd2] px-7 py-2.5 text-sm font-bold text-[#000000] transition hover:bg-[#cdb30c] sm:w-auto">Cancel</button>
+    </div>
   </form>
 
   <form id="form-plant"
-    class="bg-blue-300 max-w-fit py-2 px-6 rounded-2xl absolute top-[50%] left-[50%] translate-[-50%] z-90 hidden">
-    <div class="flex flex-col md:flex-row justify-between items-center md:gap-4">
+    class="fixed top-1/2 left-1/2 z-50 hidden max-h-[88dvh] w-[94vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border-2 border-[#0a400c] bg-[#faf9f2] p-4 text-[#000000] shadow-2xl sm:w-full sm:p-6">
+    <div class="mb-4 flex items-center justify-between border-b border-[#0a400c]/15 pb-3">
+      <h2 class="text-lg font-extrabold text-[#0a400c] sm:text-xl">
+        <i class="fa-solid fa-seedling mr-2 text-[#cdb30c]"></i>Creer une plante
+      </h2>
+    </div>
+
+    <div class="flex flex-col items-center justify-between gap-3 md:flex-row md:gap-4">
       <div class="w-full">
-        <label for="name">Name</label>
-        <input class="block w-full outline-0 border border-black px-3" type="text" name="name" id="name"
-          placeholder="Menthe Verte">
-        <span class="text-red-700"></span>
+        <label for="name" class="mb-1 block text-xs font-bold uppercase tracking-wide text-[#0a400c]">Name</label>
+        <input
+          class="block w-full rounded-xl border border-[#0a400c]/25 bg-white px-3.5 py-2 text-sm text-[#000000] outline-0 transition focus:border-[#0a400c] focus:ring-2 focus:ring-[#cdb30c]/50"
+          type="text" name="name" id="name" placeholder="Menthe Verte">
+        <span class="mt-1 block text-[12px] font-medium text-red-700 md:text-[14px]"></span>
       </div>
       <div class="w-full">
-        <label for="scientificName">scientificName</label>
-        <input class="w-full block outline-0 border border-black px-3" type="text" name="scientificName"
-          id="scientificName" placeholder="Mentha spicata">
-        <span class="text-red-700"></span>
+        <label for="scientificName"
+          class="mb-1 block text-xs font-bold uppercase tracking-wide text-[#0a400c]">scientificName</label>
+        <input
+          class="block w-full rounded-xl border border-[#0a400c]/25 bg-white px-3.5 py-2 text-sm italic text-[#000000] outline-0 transition focus:border-[#0a400c] focus:ring-2 focus:ring-[#cdb30c]/50"
+          type="text" name="scientificName" id="scientificName" placeholder="Mentha spicata">
+        <span class="mt-1 block text-[12px] font-medium text-red-700 md:text-[14px]"></span>
       </div>
     </div>
-    <div class="flex flex-col md:flex-row justify-between items-center md:gap-4">
+
+    <div class="mt-3 flex flex-col items-center justify-between gap-3 md:flex-row md:gap-4">
       <div class="w-full">
-        <label for="exposition">Exposition</label>
-        <input class="block w-full outline-0 border border-black px-3" type="text" name="exposition" id="exposition"
-          placeholder="Mi-ombre">
-        <span class="text-red-700"></span>
+        <label for="exposition"
+          class="mb-1 block text-xs font-bold uppercase tracking-wide text-[#0a400c]">Exposition</label>
+        <input
+          class="block w-full rounded-xl border border-[#0a400c]/25 bg-white px-3.5 py-2 text-sm text-[#000000] outline-0 transition focus:border-[#0a400c] focus:ring-2 focus:ring-[#cdb30c]/50"
+          type="text" name="exposition" id="exposition" placeholder="Mi-ombre">
+        <span class="mt-1 block text-[12px] font-medium text-red-700 md:text-[14px]"></span>
       </div>
       <div class="w-full">
-        <label for="watering">Watering</label>
-        <input class="block w-full outline-0 border border-black px-3" type="text" name="watering" id="watering"
-          placeholder="Fréquent">
-        <span class="text-red-700"></span>
-      </div>
-    </div>
-    <div class="flex flex-col md:flex-row justify-between items-center md:gap-4">
-      <div class="w-full">
-        <label for="quantity">Quantity</label>
-        <input class="block w-full outline-0 border border-black px-3" type="text" name="quantity" id="quantity"
-          placeholder="20">
-        <span class="text-red-700"></span>
-      </div>
-      <div class="w-full">
-        <label for="price">Price</label>
-        <input class="block w-full outline-0 border border-black px-3" type="text" name="price" id="price"
-          placeholder="15">
-        <span class="text-red-700"></span>
+        <label for="watering"
+          class="mb-1 block text-xs font-bold uppercase tracking-wide text-[#0a400c]">Watering</label>
+        <input
+          class="block w-full rounded-xl border border-[#0a400c]/25 bg-white px-3.5 py-2 text-sm text-[#000000] outline-0 transition focus:border-[#0a400c] focus:ring-2 focus:ring-[#cdb30c]/50"
+          type="text" name="watering" id="watering" placeholder="Fréquent">
+        <span class="mt-1 block text-[12px] font-medium text-red-700 md:text-[14px]"></span>
       </div>
     </div>
-    <div class="flex flex-col md:flex-row justify-between items-center md:gap-4">
+
+    <div class="mt-3 flex flex-col items-center justify-between gap-3 md:flex-row md:gap-4">
       <div class="w-full">
-        <label for="category">Category</label>
-        <select class="block w-full outline-0 border border-black px-3" name="category" id="category">
+        <label for="quantity"
+          class="mb-1 block text-xs font-bold uppercase tracking-wide text-[#0a400c]">Quantity</label>
+        <input
+          class="block w-full rounded-xl border border-[#0a400c]/25 bg-white px-3.5 py-2 text-sm text-[#000000] outline-0 transition focus:border-[#0a400c] focus:ring-2 focus:ring-[#cdb30c]/50"
+          type="text" name="quantity" id="quantity" placeholder="20">
+        <span class="mt-1 block text-[12px] font-medium text-red-700 md:text-[14px]"></span>
+      </div>
+      <div class="w-full">
+        <label for="price" class="mb-1 block text-xs font-bold uppercase tracking-wide text-[#0a400c]">Price</label>
+        <input
+          class="block w-full rounded-xl border border-[#0a400c]/25 bg-white px-3.5 py-2 text-sm text-[#000000] outline-0 transition focus:border-[#0a400c] focus:ring-2 focus:ring-[#cdb30c]/50"
+          type="text" name="price" id="price" placeholder="15">
+        <span class="mt-1 block text-[12px] font-medium text-red-700 md:text-[14px]"></span>
+      </div>
+    </div>
+
+    <div class="mt-3 flex flex-col items-center justify-between gap-3 md:flex-row md:gap-4">
+      <div class="w-full">
+        <label for="category"
+          class="mb-1 block text-xs font-bold uppercase tracking-wide text-[#0a400c]">Category</label>
+        <select
+          class="block w-full rounded-xl border border-[#0a400c]/25 bg-[#f4efd2] px-3.5 py-2 text-sm font-semibold text-[#000000] outline-0 transition focus:border-[#0a400c] focus:ring-2 focus:ring-[#cdb30c]/50"
+          name="category" id="category">
           <option value="" selected disabled>--choisir--</option>
           <option value="Aromatique">Aromatique</option>
           <option value="Plante d'intérieur">Plante d'intérieur</option>
@@ -138,112 +186,182 @@
           <option value="Succulente">Succulente</option>
           <option value="Plante ornementale">Plante ornementale</option>
         </select>
-        <span class="text-red-700"></span>
+        <span class="mt-1 block text-[12px] font-medium text-red-700 md:text-[14px]"></span>
       </div>
       <div class="w-full">
-        <label for="image">Image URL</label>
-        <input class="block w-full outline-0 border border-black px-3" type="text" name="image" id="image"
-          placeholder="https://images.unsplash.com/***">
-        <span class="text-red-700"></span>
+        <label for="image" class="mb-1 block text-xs font-bold uppercase tracking-wide text-[#0a400c]">Image URL</label>
+        <input
+          class="block w-full rounded-xl border border-[#0a400c]/25 bg-white px-3.5 py-2 text-sm text-[#000000] outline-0 transition focus:border-[#0a400c] focus:ring-2 focus:ring-[#cdb30c]/50"
+          type="text" name="image" id="image" placeholder="https://images.unsplash.com/***">
+        <span class="mt-1 block text-[12px] font-medium text-red-700 md:text-[14px]"></span>
       </div>
     </div>
-    <button id="btn-formulaire"
-      class="bg-red-500 py-2 px-7 cursor-pointer rounded-lg text-white font-bold mt-5">Creer</button>
-    <button id="cancel-formulaire"
-      class="bg-stale-500 py-2 px-7 cursor-pointer rounded-lg text-white font-bold mt-5">Cancel</button>
+
+    <div class="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-end">
+      <button id="btn-formulaire"
+        class="w-full cursor-pointer rounded-xl bg-[#0a400c] px-7 py-2.5 text-sm font-bold text-white transition hover:bg-[#072e09] sm:w-auto">Creer</button>
+      <button id="cancel-formulaire" type="button"
+        class="w-full cursor-pointer rounded-xl border border-[#000000]/25 bg-[#f4efd2] px-7 py-2.5 text-sm font-bold text-[#000000] transition hover:bg-[#cdb30c] sm:w-auto">Cancel</button>
+    </div>
   </form>
 
   <div id="container" class="flex max-h-screen">
 
     <!-- SIDE BAR -->
-    <aside class="hidden w-64 md:block bg-slate-900">
-      <div class="logo min-h-15 flex items-center ps-3 border-b border-gray-200">
-        <img src="./src/images/plant.png" alt="logo" class="max-h-15 max-w-15">
-        <span class="text-white font-semibold text-3xl">FloraDesk</span>
+    <aside
+      class="hidden w-64 shrink-0 border-r border-[#cdb30c]/25 bg-(--green-color) text-white md:flex md:flex-col md:justify-between">
+      <div>
+        <!-- LOGO -->
+        <div class="logo flex min-h-16 items-center gap-3 border-b border-white/15 px-4">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#cdb30c] p-1.5 shadow-sm">
+            <img src="./src/images/plant.png" alt="logo" class="h-full w-full object-contain">
+          </div>
+          <span class="text-2xl font-extrabold tracking-tight text-white">
+            Flora<span class="text-[#cdb30c]">Desk</span>
+          </span>
+        </div>
+
+        <!-- NAVIGATION -->
+        <ul class="mt-6 space-y-2 px-3">
+          <li>
+            <a href="#dashboard"
+              class="group flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-semibold text-white/90 transition-all duration-200 hover:bg-[#cdb30c] hover:text-(--black-color)">
+              <i
+                class="fa-solid fa-chart-pie w-4 text-[#cdb30c] transition-colors group-hover:text-(--black-color)"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#info"
+              class="group flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-semibold text-white/90 transition-all duration-200 hover:bg-[#cdb30c] hover:text-(--black-color)">
+              <i class="fa-solid fa-leaf w-4 text-[#cdb30c] transition-colors group-hover:text-(--black-color)"></i>
+              <span>Info</span>
+            </a>
+          </li>
+        </ul>
       </div>
-      <ul class="space-y-4 mt-7 max-w-[90%] mx-auto">
-        <li><a href="#dashboard" class="hover:bg-blue-400 block py-2 px-1 hover:rounded-3xl text-white">Dashboard</a>
-        </li>
-        <li><a href="#info" class="hover:bg-blue-400 block py-2 px-1 hover:rounded-3xl text-white">Info</a></li>
-      </ul>
     </aside>
 
     <!-- CONTENT -->
     <div class="flex flex-col flex-1 overflow-y-auto">
-      <header class="bg-slate-200 py-3 px-6 min-h-15 flex items-center fixed w-full z-90">
-        <h1 class="text-3xl font-semibold">Dashboard</h1>
+      <header
+        class="sticky top-0 z-30 flex min-h-16 w-full items-center justify-between border-b border-(--border-subtle) bg-(--surface-card) px-4 sm:px-6">
+        <h1 class="text-2xl font-bold text-(--green-color) sm:text-3xl">Dashboard</h1>
       </header>
-      
-      <main class="min-h-screen mx-1 md:mx-5">
 
-        <section id="dashboard" class="min-h-screen pt-23">
+      <main class="min-h-screen mx-1 md:mx-5 pt-20">
+
+        <section id="dashboard" class="scroll-mt-20 pt-4 sm:pt-6">
           <!-- INFO -->
-          <div class="boxs grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            <div class="box bg-red-400 py-3 px-4 rounded-2xl">
-              <i class="fa-solid fa-dollar-sign text-2xl"></i>
-              <h2 class="text-2xl font-semibold">Total de Reference</h2>
-              <span id="total-reference">30</span>
+          <div class="boxs grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5">
+            <div
+              class="box rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:p-5">
+              <div class="mb-2.5 flex items-center justify-between gap-2">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--black-color)]/70 sm:text-sm">
+                  Total de Reference
+                </h2>
+                <span
+                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-(--green-color) text-[#cdb30c]">
+                  <i class="fa-solid fa-seedling text-base"></i>
+                </span>
+              </div>
+              <span id="total-reference"
+                class="block text-2xl font-extrabold text-(--green-color) sm:text-3xl">30</span>
             </div>
-            <div class="box bg-green-400 py-3 px-4 rounded-2xl">
-              <i class="fa-solid fa-dollar-sign text-2xl"></i>
-              <h2 class="text-2xl font-semibold">Quantite Global</h2>
-              <span id="quantite-global">200</span>
+
+            <div
+              class="box rounded-2xl border border-(--border-subtle) bg-(--surface-card) p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:p-5">
+              <div class="mb-2.5 flex items-center justify-between gap-2">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-(--black-color)/70 sm:text-sm">
+                  Quantite Global
+                </h2>
+                <span
+                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#cdb30c] text-(--black-color)">
+                  <i class="fa-solid fa-boxes-stacked text-base"></i>
+                </span>
+              </div>
+              <span id="quantite-global"
+                class="block text-2xl font-extrabold text-(--black-color) sm:text-3xl">200</span>
             </div>
-            <div class="box bg-blue-400 py-3 px-4 rounded-2xl">
-              <i class="fa-solid fa-dollar-sign text-2xl"></i>
-              <h2 class="text-2xl font-semibold">Total de L'inventaire</h2>
-              <span id="total-inventaire">2078DH</span>
+
+            <div
+              class="box rounded-2xl border border-(--green-color) bg-(--green-color) p-4 text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:col-span-2 sm:p-5 lg:col-span-1">
+              <div class="mb-2.5 flex items-center justify-between gap-2">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-white/80 sm:text-sm">
+                  Total de L'inventaire
+                </h2>
+                <span
+                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#cdb30c] text-(--black-color)">
+                  <i class="fa-solid fa-coins text-base"></i>
+                </span>
+              </div>
+              <span id="total-inventaire" class="block text-2xl font-extrabold text-[#cdb30c] sm:text-3xl">2078DH</span>
             </div>
           </div>
 
           <!-- Meteo-Ville -->
-          <div class="bg-slate-500 mt-5 rounded-2xl py-2 px-4">
+          <div
+            class="mt-4 rounded-2xl border border-(--border-subtle) bg-(--surface-card) p-4 shadow-sm sm:mt-6 sm:p-6">
             <!-- Search-par-ville -->
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 sm:gap-3">
               <input id="recherche-ville" type="text" placeholder="recherche par Ville"
-                class="outline-0 px-4 border-2 border-blue-400 rounded-xl w-full">
-              <button id="btn-recherche-ville"
-                class="block cursor-pointer rounded-[15px] py-1 px-4 border border-blue-400 bg-blue-400 hover:border-blue-400 hover:bg-transparent text-white text-[20px] hover:text-blue-400"><i
-                  class="fa-solid fa-magnifying-glass"></i></button>
+                class="min-w-0 flex-1 rounded-xl border border-(--border-subtle) bg-white px-3.5 py-2.5 text-sm font-medium text-(--black-color) outline-none transition focus:border-(--green-color) focus:ring-2 focus:ring-[#cdb30c]/50 sm:px-4">
+              <button id="btn-recherche-ville" type="button" aria-label="Rechercher par ville"
+                class="flex h-10 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-(--green-color) bg-(--green-color) text-base text-[#cdb30c] transition hover:bg-[#072e09] active:scale-95 sm:h-11 sm:w-12 sm:text-lg">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
             </div>
 
             <!-- LOADER WEATHER -->
-            <div class="min-h-50 hidden justify-center items-center" id="loader-weather">
-              <i class="fa-solid fa-circle-notch animate-spin"></i>
+            <div class="hidden min-h-44 items-center justify-center sm:min-h-50" id="loader-weather">
+              <i class="fa-solid fa-circle-notch animate-spin text-4xl text-(--green-color)"></i>
             </div>
 
             <!-- AFFICHAGE-ERROR-METEO -->
-            <div class="bg-red-500 text-center text-white py-4 px-6 hidden rounded-2xl my-5" id="error-mesage-meteo">
-              <h3 class="text-[23px] font-semibold"></h3>
-              <p>Veuillez actualiser la page</p>
+            <div
+              class="my-4 hidden rounded-2xl border border-red-800/30 bg-red-700 px-4 py-4 text-center text-white sm:my-5 sm:px-6"
+              id="error-mesage-meteo">
+              <h3 class="text-lg font-bold sm:text-2xl"></h3>
+              <p class="mt-1 text-xs text-white/90 sm:text-sm">Veuillez actualiser la page</p>
             </div>
 
-
             <!-- AFFICHAGE-DATA-METEO -->
-            <div class="" id="affichage-meteo">
-              <div>
-                <h3 id="ville-country" class="text-2xl font-semibold">Beni Mellal, <span
-                    class="text-blue-400">Morocco</span></h3>
-                <p id="day-date" class="text-[19px] font-medium">Monday, 30/11/2026</p>
+            <div class="mt-4 sm:mt-5" id="affichage-meteo">
+              <div
+                class="flex flex-col gap-1 border-b border-(--border-subtle) pb-3 sm:flex-row sm:items-baseline sm:justify-between">
+                <h3 id="ville-country" class="text-xl font-extrabold text-(--green-color) sm:text-2xl">
+                  Beni Mellal, <span class="text-[#cdb30c]">Morocco</span>
+                </h3>
+                <p id="day-date" class="text-xs font-semibold text-(--black-color)/70 sm:text-base">Monday,
+                  30/11/2026</p>
               </div>
-              <div class="flex mt-5 justify-center items-center gap-10">
-                <!-- <i class="fa-solid fa-cloud-rain"></i> -->
-                <i class="fa-solid fa-cloud-sun text-[70px]"></i>
-                <span id="weather" class="block text-7xl font-extrabold">24</span>
+
+              <div class="py-4 sm:py-6">
+                <div class="flex items-center justify-center gap-5 sm:gap-10">
+                  <i class="fa-solid fa-cloud-sun text-5xl text-[#cdb30c] sm:text-6xl md:text-7xl"></i>
+                  <span id="weather"
+                    class="block text-5xl font-black text-(--black-color) sm:text-6xl md:text-7xl">24</span>
+                </div>
+                <p id="message-consielle"
+                  class="mt-3 text-center text-xs font-semibold text-(--green-color) sm:text-sm"></p>
               </div>
+
               <!-- Humidity / rain / vitesse -->
-              <div class="grid grid-cols-3 gap-5 mt-5">
-                <div class="bg-slate-200 text-center rounded-2xl">
-                  <span>Humiditi</span>
-                  <h4 id="humiditi">64%</h4>
+              <div class="grid grid-cols-3 gap-2 sm:gap-5">
+                <div class="rounded-2xl border border-(--border-subtle) bg-(--surface-pill) p-2.5 text-center sm:p-4">
+                  <span
+                    class="block text-[10px] font-bold uppercase tracking-wider text-(--black-color)/65 sm:text-xs">Humiditi</span>
+                  <h4 id="humiditi" class="mt-1 text-sm font-extrabold text-(--green-color) sm:text-lg">64%</h4>
                 </div>
-                <div class="bg-slate-200 text-center rounded-2xl">
-                  <span>Wind</span>
-                  <h4 id="wind">19KM/H</h4>
+                <div class="rounded-2xl border border-(--border-subtle) bg-(--surface-pill) p-2.5 text-center sm:p-4">
+                  <span
+                    class="block text-[10px] font-bold uppercase tracking-wider text-(--black-color)/65 sm:text-xs">Wind</span>
+                  <h4 id="wind" class="mt-1 text-sm font-extrabold text-(--green-color) sm:text-lg">19KM/H</h4>
                 </div>
-                <div class="bg-slate-200 text-center rounded-2xl">
-                  <span>Rain</span>
-                  <h4 id="rain">24mm</h4>
+                <div class="rounded-2xl border border-(--border-subtle) bg-(--surface-pill) p-2.5 text-center sm:p-4">
+                  <span
+                    class="block text-[10px] font-bold uppercase tracking-wider text-(--black-color)/65 sm:text-xs">Rain</span>
+                  <h4 id="rain" class="mt-1 text-sm font-extrabold text-(--green-color) sm:text-lg">24mm</h4>
                 </div>
               </div>
             </div>
@@ -253,37 +371,58 @@
 
         <section id="info" class="min-h-screen mt-5">
 
-          <header class="mt-10 flex flex-col gap-2.5 md:flex-row">
-            <!-- recherch par nom -->
-            <input id="search-input" type="text" class="w-full outline-0 border border-black rounded-2xl px-3">
-            <!-- filter par Category -->
-            <select id="search-category" name="category" class="border border-black outline-none rounded-2xl">
-              <option value="all">All</option>
-              <option value="Aromatique">Aromatique</option>
-              <option value="Plante d'intérieur">Plante d'intérieur</option>
-              <option value="Arbre fruitier">Arbre fruitier</option>
-              <option value="Succulente">Succulente</option>
-              <option value="Plante ornementale">Plante ornementale</option>
-            </select>
-            <!-- trie par nom (A-Z / Z-A), par prix (croissant / décroissant) et par quantité en stock. -->
-            <select name="trie" id="trie" class="border border-black outline-none rounded-2xl">
-              <option value="" selected disabled>--choisir--</option>
-              <option value="n-[A-Z]">NOM(A-Z)</option>
-              <option value="n-[Z-A]">NOM(Z-A)</option>
-              <option value="p-cr">Prix Croissant</option>
-              <option value="p-dec">Prix Decroissant</option>
-              <option value="qty-cr">Quantite Croissant</option>
-              <option value="qty-dec">Quantite Decroissant</option>
-            </select>
-          </header>
-          <button id="btn-create-plant"
-            class="bg-blue-400 my-4 cursor-pointer py-2 px-6 rounded-2xl text-white w-full md:w-fit"><i
-              class="fa-solid fa-square-plus"></i> Creer Plant</button>
+          <div
+            class="mt-6 rounded-2xl border border-(--border-subtle) bg-(--surface-card) p-3.5 shadow-sm sm:mt-8 sm:p-4">
+            <header class="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between lg:gap-3">
+              <!-- recherch par nom -->
+              <div class="relative flex-1">
+                <i
+                  class="fa-solid fa-magnifying-glass pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-xs text-(--green-color)/70"></i>
+                <input id="search-input" type="text" placeholder="Rechercher par nom..."
+                  class="w-full rounded-xl border border-(--border-subtle) bg-white py-2.5 pr-3.5 pl-9 text-sm font-medium text-(--black-color) outline-none transition focus:border-(--green-color) focus:ring-2 focus:ring-[#cdb30c]/50">
+              </div>
+
+              <!-- filter par Category + trie -->
+              <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:flex lg:w-auto lg:items-center">
+                <!-- filter par Category -->
+                <select id="search-category" name="category" aria-label="Filtrer par catégorie"
+                  class="w-full cursor-pointer rounded-xl border border-(--border-subtle) bg-(--surface-pill) px-3.5 py-2.5 text-sm font-semibold text-(--black-color) outline-none transition focus:border-(--green-color) focus:ring-2 focus:ring-[#cdb30c]/50 lg:w-48">
+                  <option value="all">All</option>
+                  <option value="Aromatique">Aromatique</option>
+                  <option value="Plante d'intérieur">Plante d'intérieur</option>
+                  <option value="Arbre fruitier">Arbre fruitier</option>
+                  <option value="Succulente">Succulente</option>
+                  <option value="Plante ornementale">Plante ornementale</option>
+                </select>
+
+                <!-- trie par nom (A-Z / Z-A), par prix (croissant / décroissant) et par quantité en stock. -->
+                <select name="trie" id="trie" aria-label="Trier les plantes"
+                  class="w-full cursor-pointer rounded-xl border border-(--border-subtle) bg-white px-3.5 py-2.5 text-sm font-semibold text-(--green-color) outline-none transition focus:border-(--green-color) focus:ring-2 focus:ring-[#cdb30c]/50 lg:w-48">
+                  <option value="" selected disabled>--choisir--</option>
+                  <option value="n-[A-Z]">NOM(A-Z)</option>
+                  <option value="n-[Z-A]">NOM(Z-A)</option>
+                  <option value="p-cr">Prix Croissant</option>
+                  <option value="p-dec">Prix Decroissant</option>
+                  <option value="qty-cr">Quantite Croissant</option>
+                  <option value="qty-dec">Quantite Decroissant</option>
+                </select>
+              </div>
+
+              <!-- bouton creer plant -->
+              <button id="btn-create-plant" type="button"
+                class="flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-(--green-color) px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#072e09] active:scale-[0.99] lg:w-auto">
+                <i class="fa-solid fa-square-plus text-base text-[#cdb30c]"></i>
+                <span>Creer Plant</span>
+              </button>
+            </header>
+          </div>
 
           <!-- MESSAGE D'ERREUR -->
-          <div class="bg-red-400 py-3 px-5 text-center hidden rounded-2xl text-white" id="message-empty-plants">
-            <h3 class="text-[30px] font-bold">Il n’y a aucune donnée ici.</h3>
-            <i class="fa-solid fa-battery-quarter text-5xl mt-5"></i>
+          <div id="message-empty-plants"
+            class="my-6 hidden flex-col items-center justify-center rounded-2xl border border-(--border-subtle) bg-(--surface-card) px-5 py-9 text-center shadow-sm sm:px-8 sm:py-12">
+            <h3 class="text-xl font-extrabold tracking-tight text-(--green-color) sm:text-2xl md:text-3xl">
+              Il n’y a aucune donnée ici.
+            </h3>
           </div>
 
           <div class="boxs-plants grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

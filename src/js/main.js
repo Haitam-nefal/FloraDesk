@@ -57,38 +57,71 @@ const render = () => {
 fetchData();
 
 const affichagePlants = (plants) => {
-  boxsPlants.innerHTML = ``;
+  boxsPlants.innerHTML = "";
   messageErrorEmpty.classList.add("hidden");
 
-  if (plants.length == 0) return messageErrorEmpty.classList.remove("hidden");
+  if (plants.length === 0) return messageErrorEmpty.classList.remove("hidden");
 
   plants.forEach((plant) => {
     const styleCard =
       plant.quantity <= 5
-        ? `<div class="bg-red-400 absolute top-[4%] right-[5%] rounded-2xl py-1 px-4 animate-bounce"><p class="text-red-900">Stock Critique</p></div>`
+        ? `<div class="absolute top-3 right-3 z-10 rounded-full bg-red-700 px-3 py-1 text-[11px] font-bold tracking-wide shadow-sm border border-[#000000] animate-bounce text-white">
+             Stock Critique
+           </div>`
         : "";
 
     boxsPlants.innerHTML += `
-    <article class="box bg-gray-400 rounded-2xl p-2 relative">
+    <article class="box group relative overflow-hidden rounded-2xl border border-(--border-subtle) bg-(--surface-card) p-2.5 text-(--black-color) shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
       ${styleCard}
-      <div class="w-full h-50">
-        <img src="${plant.image}" alt="${plant.name}/${plant.scientificName}" class="w-full h-full object-cover">
+
+      <div class="relative h-48 w-full overflow-hidden rounded-xl bg-[#0a400c]/10">
+        <img
+          src="${plant.image}"
+          alt="${plant.name} - ${plant.scientificName}"
+          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        />
       </div>
 
-      <div class="content py-2 px-3">
-        <h3>${plant.name}</h3>
-        <h3>${plant.scientificName}</h3>
-        <h4>Price : ${plant.price} DH</h4>
-        <div class="space-x-2">
-          <span class="bg-amber-300 rounded-3xl px-1">qty : ${plant.quantity}</span>
-          <span class="bg-amber-300 rounded-3xl px-1">${plant.category}</span>
+      <div class="content px-1.5 pt-3 pb-1">
+        <div class="mb-2">
+          <h3 class="line-clamp-1 text-lg font-bold tracking-tight text-(--green-color)">
+            ${plant.name}
+          </h3>
+          <p class="line-clamp-1 text-xs italic text-(--black-color)/65">
+            ${plant.scientificName}
+          </p>
         </div>
-        <div class="mt-2 flex flex-col gap-1">
-          <button class="btn-modif bg-green-700 text-white py-1 px-3 cursor-pointer rounded-2xl w-full block" data-id="${plant.id}">Modifier</button>
-          <button class="btn-sup bg-red-700 text-white py-1 px-3 cursor-pointer rounded-2xl w-full block" data-id="${plant.id}">Supprimer</button>
+
+        <p class="mb-3 text-base font-extrabold text-(--black-color)">
+          ${plant.price} <span class="text-xs font-bold text-(--green-color)">DH</span>
+        </p>
+
+        <div class="mb-3.5 flex flex-wrap gap-1.5">
+          <span class="rounded-full border border-[#cdb30c]/50 bg-(--surface-pill) px-2.5 py-0.5 text-xs font-semibold text-(--black-color)">
+            Qty: <strong class="text-(--green-color)">${plant.quantity}</strong>
+          </span>
+          <span class="rounded-full border border-[#0a400c]/20 bg-[#0a400c]/10 px-2.5 py-0.5 text-xs font-semibold text-(--green-color)">
+            ${plant.category}
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-2 sm:flex-row">
+          <button
+            type="button"
+            class="btn-modif flex-1 cursor-pointer rounded-xl bg-(--green-color) px-3 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#072e09] active:scale-[0.99]"
+            data-id="${plant.id}"
+          >
+            Modifier
+          </button>
+          <button
+            type="button"
+            class="btn-sup flex-1 cursor-pointer rounded-xl border border-(--black-color)/20 bg-transparent px-3 py-2 text-sm font-semibold text-(--black-color) transition-colors duration-200 hover:bg-[#cdb30c] hover:border-[#cdb30c]"
+            data-id="${plant.id}"
+          >
+            Supprimer
+          </button>
         </div>
       </div>
-
     </article>
     `;
   });
@@ -290,7 +323,7 @@ const closeForm = (form) => {
   form.classList.add("hidden");
 };
 
-// CHERCHE PAR INPUT SEARCH & CATEGORY
+// SEARCH =>
 const searchePlant = () => {
   const inputValue = searchInput.value.toLowerCase();
   const categoryValue = searchCategory.value;
