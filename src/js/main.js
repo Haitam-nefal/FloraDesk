@@ -31,6 +31,14 @@ const messageErrorEmpty = document.getElementById("message-empty-plants");
 
 const fetchData = async () => {
   messageErrorEmpty.classList.add("hidden");
+
+  const dataFromLC = getData();
+  if (dataFromLC !== null) {
+    dataPlants = dataFromLC;
+    dataPlantsCopy = [...dataFromLC];
+    return render();
+  }
+
   try {
     const res = await fetch("../../plants.json");
     if (!res.ok) throw new Error("Un Probleme dans le fetch d'api");
@@ -48,13 +56,6 @@ const fetchData = async () => {
     `;
   }
 };
-
-const render = () => {
-  affichagePlants(dataPlantsCopy);
-  remplireStatistique(TotalDeReference(), QuantiteGlobal(), calculPrixTotal());
-};
-
-fetchData();
 
 const affichagePlants = (plants) => {
   boxsPlants.innerHTML = "";
@@ -80,7 +81,7 @@ const affichagePlants = (plants) => {
           alt="${plant.name} - ${plant.scientificName}"
           class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
-      </div>
+      </div> 
 
       <div class="content px-1.5 pt-3 pb-1">
         <div class="mb-2">
@@ -126,6 +127,13 @@ const affichagePlants = (plants) => {
     `;
   });
 };
+
+const render = () => {
+  affichagePlants(dataPlantsCopy);
+  remplireStatistique(TotalDeReference(), QuantiteGlobal(), calculPrixTotal());
+};
+
+fetchData();
 
 boxsPlants.addEventListener("click", (e) => {
   if (e.target.className.includes("btn-modif")) {
